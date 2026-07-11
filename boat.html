@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boat Monitoring - Smart Fisherman</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245BFF',
+            secondary: '#4D84FF',
+            accent: '#35D6FF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
+
+  <div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-[280px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between fixed h-screen z-20">
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <img src="assets/images/logo.png" alt="Logo" class="w-10 h-10 rounded-full border border-blue-500/20">
+        <div>
+          <h2 class="text-sm font-bold tracking-wider font-header text-blue-600 dark:text-blue-400">SMART FISHERMAN</h2>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Vessel Ecosystem</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <a href="dashboard.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+        </a>
+        <a href="weather.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cloud-sun-fill"></i><span>Weather & waves</span>
+        </a>
+        <a href="map.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-compass-fill"></i><span>Fishing Map</span>
+        </a>
+        <a href="prediction.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cpu-fill"></i><span>AI Hotspots</span>
+        </a>
+        <a href="marketplace.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-bag-fill"></i><span>Marketplace</span>
+        </a>
+        <a href="investment.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cash-coin"></i><span>Crowd Investments</span>
+        </a>
+        <a href="family.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-piggy-bank-fill"></i><span>Family Finance</span>
+        </a>
+        <a href="boat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-speedometer2"></i><span>Boat Monitoring</span>
+        </a>
+        <a href="news.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-newspaper"></i><span>Breaking News</span>
+        </a>
+        <a href="community.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-people-fill"></i><span>Community Forum</span>
+        </a>
+      </nav>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <button id="sos-btn" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-600/10 border border-red-500/20 transition-all duration-300">
+          <i class="bi bi-exclamation-triangle-fill animate-pulse"></i>EMERGENCY SOS
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="flex-1 ml-[280px] min-h-screen flex flex-col">
+      
+      <!-- Top Header -->
+      <header class="h-[72px] bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-8 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-xl font-bold font-header text-slate-800 dark:text-white">Boat Telemetry & Diagnostics</h1>
+        <div class="flex items-center gap-4">
+          <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center transition">
+            <i id="theme-toggle-icon" class="bi bi-moon-stars-fill"></i>
+          </button>
+          
+          <a href="profile.html" class="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="flex-1 p-8 space-y-8 max-w-5xl w-full mx-auto">
+        
+        <!-- Vessel Summary Bar -->
+        <div class="glass-card p-6 bg-slate-900 text-white border-none shadow-xl flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-blue-500/20 text-[9px] font-bold tracking-widest uppercase text-blue-400">Registered Vessel</span>
+            <h2 class="text-xl font-bold font-header mt-1 text-white">Samudra-X1 (Modern Longliner)</h2>
+          </div>
+          <div class="flex items-center gap-6 text-xs text-slate-300">
+            <div>Engine: <span class="font-bold text-white">Yamaha Marine 200HP</span></div>
+            <div class="h-6 w-[1px] bg-slate-700"></div>
+            <div>Status: <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">Operational</span></div>
+          </div>
+        </div>
+
+        <!-- Row 1: Dial Dials Widget Gauges -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          
+          <!-- Fuel Gauge -->
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-between text-center min-h-[180px]">
+            <h4 class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Fuel Level</h4>
+            <div class="dial-container mt-2">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="8" class="text-slate-100 dark:text-slate-800" fill="transparent" />
+                <circle cx="60" cy="60" r="48" stroke="#245BFF" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="66.35" fill="transparent" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-lg font-extrabold text-slate-800 dark:text-white">78%</span>
+                <span class="text-[9px] text-slate-400">234 Liters</span>
+              </div>
+            </div>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-2">Consumption: 12.4 L/h</span>
+          </div>
+
+          <!-- Engine Temp Gauge -->
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-between text-center min-h-[180px]">
+            <h4 class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Engine Temperature</h4>
+            <div class="dial-container mt-2">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="8" class="text-slate-100 dark:text-slate-800" fill="transparent" />
+                <circle cx="60" cy="60" r="48" stroke="#F4B400" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="84.4" fill="transparent" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-lg font-extrabold text-slate-800 dark:text-white">72 °C</span>
+                <span class="text-[9px] text-slate-400">Normal</span>
+              </div>
+            </div>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-2">Peak Temp Limit: 95 °C</span>
+          </div>
+
+          <!-- Battery Voltage Gauge -->
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-between text-center min-h-[180px]">
+            <h4 class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Battery Voltage</h4>
+            <div class="dial-container mt-2">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="8" class="text-slate-100 dark:text-slate-800" fill="transparent" />
+                <circle cx="60" cy="60" r="48" stroke="#2ECC71" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="40.2" fill="transparent" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-lg font-extrabold text-slate-800 dark:text-white">12.6V</span>
+                <span class="text-[9px] text-slate-400">Alternator ON</span>
+              </div>
+            </div>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-2">Battery Health: 98%</span>
+          </div>
+
+          <!-- RPM Meter Gauge -->
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-between text-center min-h-[180px]">
+            <h4 class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Engine Speed (RPM)</h4>
+            <div class="dial-container mt-2">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="8" class="text-slate-100 dark:text-slate-800" fill="transparent" />
+                <circle cx="60" cy="60" r="48" stroke="#35D6FF" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="120.6" fill="transparent" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-sm font-extrabold text-slate-800 dark:text-white">1,850</span>
+                <span class="text-[9px] text-slate-400">rpm</span>
+              </div>
+            </div>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-2">Cruising Speed</span>
+          </div>
+
+        </div>
+
+        <!-- Row 2: Diagnostics checklists & Bilge controller -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Diagnosis checklist -->
+          <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">System Diagnostics Checklist</h3>
+            
+            <div class="space-y-3.5 text-xs font-semibold">
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-slate-850">
+                <span class="text-slate-500">Engine Oil Pressure</span>
+                <span class="text-emerald-500"><i class="bi bi-check-circle-fill"></i> Normal (45 PSI)</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-slate-850">
+                <span class="text-slate-500">Hydraulic Steering Fluid</span>
+                <span class="text-emerald-500"><i class="bi bi-check-circle-fill"></i> Full</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-slate-850">
+                <span class="text-slate-500">Spark Plugs & Ignition</span>
+                <span class="text-emerald-500"><i class="bi bi-check-circle-fill"></i> Healthy</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5">
+                <span class="text-slate-500">Cooling Water Outflow</span>
+                <span class="text-emerald-500"><i class="bi bi-check-circle-fill"></i> Steady Flow</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bilge pump and controller panel -->
+          <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[220px]">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Vessel Bilge Pump Controller</h3>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-[9px] font-bold text-emerald-500 border border-emerald-500/20" id="pump-badge">Auto Mode</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
+                The bilge pump cleans accumulated water in the boat hull. The sensor registers <b class="text-slate-800 dark:text-slate-200">0.2 cm</b> of bilge water. Clean limit: 5.0 cm.
+              </p>
+            </div>
+
+            <div class="flex gap-4">
+              <button onclick="toggleBilgePump(true)" id="pump-on-btn" class="flex-1 py-3 border border-slate-200 dark:border-slate-800 bg-slate-50 hover:bg-blue-600 hover:text-white dark:bg-slate-950 dark:hover:bg-blue-600 font-bold rounded-xl text-xs transition duration-200 transform active:scale-95">
+                Force Pump ON
+              </button>
+              <button onclick="toggleBilgePump(false)" id="pump-off-btn" class="flex-1 py-3 border border-slate-200 dark:border-slate-800 bg-slate-50 hover:bg-red-600 hover:text-white dark:bg-slate-950 dark:hover:bg-red-600 font-bold rounded-xl text-xs transition duration-200 transform active:scale-95">
+                Force Pump OFF
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+      <footer class="py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+        &copy; 2026 Smart Fisherman Inc. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Shared Data -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Page Specific logic -->
+  <script>
+    function toggleBilgePump(status) {
+      const badge = document.getElementById("pump-badge");
+      if (status) {
+        badge.innerText = "FORCE ON";
+        badge.className = "px-2 py-0.5 rounded-full bg-blue-500/10 text-[9px] font-bold text-blue-500 border border-blue-500/20";
+        SM_App.showToast("Bilge pump activated manually.");
+      } else {
+        badge.innerText = "FORCE OFF";
+        badge.className = "px-2 py-0.5 rounded-full bg-red-500/10 text-[9px] font-bold text-red-500 border border-red-500/20";
+        SM_App.showToast("Bilge pump deactivated manually.");
+      }
+    }
+  </script>
+</body>
+</html>

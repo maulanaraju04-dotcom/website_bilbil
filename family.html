@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Finance - Smart Fisherman</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245BFF',
+            secondary: '#4D84FF',
+            accent: '#35D6FF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
+
+  <div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-[280px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between fixed h-screen z-20">
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <img src="assets/images/logo.png" alt="Logo" class="w-10 h-10 rounded-full border border-blue-500/20">
+        <div>
+          <h2 class="text-sm font-bold tracking-wider font-header text-blue-600 dark:text-blue-400">SMART FISHERMAN</h2>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Vessel Ecosystem</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <a href="dashboard.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+        </a>
+        <a href="weather.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cloud-sun-fill"></i><span>Weather & waves</span>
+        </a>
+        <a href="map.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-compass-fill"></i><span>Fishing Map</span>
+        </a>
+        <a href="prediction.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cpu-fill"></i><span>AI Hotspots</span>
+        </a>
+        <a href="marketplace.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-bag-fill"></i><span>Marketplace</span>
+        </a>
+        <a href="investment.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cash-coin"></i><span>Crowd Investments</span>
+        </a>
+        <a href="family.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-piggy-bank-fill"></i><span>Family Finance</span>
+        </a>
+        <a href="boat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-speedometer2"></i><span>Boat Monitoring</span>
+        </a>
+        <a href="news.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-newspaper"></i><span>Breaking News</span>
+        </a>
+        <a href="community.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-people-fill"></i><span>Community Forum</span>
+        </a>
+      </nav>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <button id="sos-btn" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-600/10 border border-red-500/20 transition-all duration-300">
+          <i class="bi bi-exclamation-triangle-fill animate-pulse"></i>EMERGENCY SOS
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="flex-1 ml-[280px] min-h-screen flex flex-col">
+      
+      <!-- Top Header -->
+      <header class="h-[72px] bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-8 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-xl font-bold font-header text-slate-800 dark:text-white">Family Budget Planner</h1>
+        <div class="flex items-center gap-4">
+          <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center transition">
+            <i id="theme-toggle-icon" class="bi bi-moon-stars-fill"></i>
+          </button>
+          
+          <a href="profile.html" class="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="flex-1 p-8 space-y-8 max-w-6xl w-full mx-auto">
+        
+        <!-- Row 1: Balance & Income vs Expense cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Active Wallet Balance</p>
+            <p class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1" id="dash-balance">Rp 14,250,000</p>
+          </div>
+
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Total Monthly Income</p>
+            <p class="text-2xl font-extrabold text-emerald-500 mt-1" id="dash-income">Rp 18,500,000</p>
+          </div>
+
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Total Monthly Expenses</p>
+            <p class="text-2xl font-extrabold text-red-500 mt-1" id="dash-expense">Rp 9,250,000</p>
+          </div>
+
+        </div>
+
+        <!-- Row 2: Add Transaction & Expense Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- Expense Doughnut Chart (Chart.js) -->
+          <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">Expense Categories</h3>
+            <div class="h-[220px]">
+              <canvas id="expenseChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Transaction logger form -->
+          <div class="lg:col-span-2 glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Record a Transaction</h3>
+            
+            <form onsubmit="addTransaction(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold uppercase">Description</label>
+                <input type="text" id="tx-desc" required placeholder="e.g. Sold Mackerel batch" class="w-full py-2 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-blue-500">
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold uppercase">Amount (IDR)</label>
+                <input type="number" id="tx-amount" required placeholder="e.g. 1500000" class="w-full py-2 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-blue-500">
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold uppercase">Category</label>
+                <select id="tx-category" class="w-full py-2 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-blue-500">
+                  <option value="Catch Sale">Catch Sale</option>
+                  <option value="Fuel">Fuel</option>
+                  <option value="Provisions">Provisions</option>
+                  <option value="Equipment">Equipment / Net Repairs</option>
+                  <option value="Investment Yield">Investment Yield</option>
+                  <option value="Household">Household Goods</option>
+                </select>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold uppercase">Type</label>
+                <select id="tx-type" class="w-full py-2 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-blue-500">
+                  <option value="income">Income (+)</option>
+                  <option value="expense">Expense (-)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="md:col-span-2 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition duration-200 mt-2 transform active:scale-95 shadow-md shadow-blue-500/10">
+                Log Ledger Entry
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Row 3: Transaction Ledger list -->
+        <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-bold font-header text-slate-800 dark:text-white mb-4">Financial Ledger Statements</h3>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 font-bold">
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4">Description</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="transaction-table-body">
+                <!-- Dynamically loaded entries -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+        &copy; 2026 Smart Fisherman Inc. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Shared Data -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/chart-configs.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Page Specific logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderFinanceDashboard();
+    });
+
+    function renderFinanceDashboard() {
+      const finance = SM_LocalStorage.get("finance", MockDatabase.finance);
+
+      // Set headers
+      document.getElementById("dash-balance").innerText = `Rp ${finance.balance.toLocaleString()}`;
+      document.getElementById("dash-income").innerText = `Rp ${finance.incomeThisMonth.toLocaleString()}`;
+      document.getElementById("dash-expense").innerText = `Rp ${finance.expensesThisMonth.toLocaleString()}`;
+
+      // Render table
+      const tbody = document.getElementById("transaction-table-body");
+      tbody.innerHTML = finance.transactions.map(item => `
+        <tr class="border-b border-slate-100 dark:border-slate-850 hover:bg-slate-100/40 dark:hover:bg-slate-800/10 transition">
+          <td class="py-3 px-4 text-slate-500">${item.date}</td>
+          <td class="py-3 px-4 font-bold text-slate-800 dark:text-slate-100">${item.desc}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${item.type === 'income' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-red-500/10 text-red-500 border border-red-500/20'}">
+              ${item.category}
+            </span>
+          </td>
+          <td class="py-3 px-4 font-extrabold ${item.type === 'income' ? 'text-emerald-500' : 'text-red-500'}">
+            ${item.type === 'income' ? '+' : '-'}Rp ${item.amount.toLocaleString()}
+          </td>
+        </tr>
+      `).join('');
+
+      // Recalculate categories for Doughnut chart
+      const expCats = {};
+      finance.transactions.filter(t => t.type === 'expense').forEach(t => {
+        expCats[t.category] = (expCats[t.category] || 0) + t.amount;
+      });
+
+      // Render chart
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+      const chartCtx = document.getElementById("expenseChart").getContext('2d');
+      if (window.financeChartInstance) {
+        window.financeChartInstance.destroy();
+      }
+      window.financeChartInstance = SM_Charts.createFinanceDoughnut(
+        chartCtx, 
+        Object.keys(expCats).length > 0 ? Object.keys(expCats) : ["No Expenses"], 
+        Object.values(expCats).length > 0 ? Object.values(expCats) : [1], 
+        currentTheme === 'dark'
+      );
+    }
+
+    function addTransaction(event) {
+      event.preventDefault();
+      
+      const desc = document.getElementById("tx-desc").value;
+      const amount = parseFloat(document.getElementById("tx-amount").value);
+      const category = document.getElementById("tx-category").value;
+      const type = document.getElementById("tx-type").value;
+
+      if (isNaN(amount) || amount <= 0) return;
+
+      let finance = SM_LocalStorage.get("finance", MockDatabase.finance);
+
+      // Apply modifications
+      if (type === 'income') {
+        finance.balance += amount;
+        finance.incomeThisMonth += amount;
+      } else {
+        if (finance.balance < amount) {
+          SM_App.showToast("Insufficient balance to record this expense!", "error");
+          return;
+        }
+        finance.balance -= amount;
+        finance.expensesThisMonth += amount;
+      }
+
+      // Add to front of array
+      finance.transactions.unshift({
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        type: type,
+        category: category,
+        amount: amount,
+        desc: desc
+      });
+
+      SM_LocalStorage.set("finance", finance);
+      
+      // Reset inputs
+      document.getElementById("tx-desc").value = "";
+      document.getElementById("tx-amount").value = "";
+
+      // Reload
+      renderFinanceDashboard();
+      SM_App.showToast("Transaction logged to ledger successfully!");
+    }
+  </script>
+</body>
+</html>

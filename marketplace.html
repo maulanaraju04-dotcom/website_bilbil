@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace - Smart Fisherman</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245BFF',
+            secondary: '#4D84FF',
+            accent: '#35D6FF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
+
+  <div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-[280px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between fixed h-screen z-20">
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <img src="assets/images/logo.png" alt="Logo" class="w-10 h-10 rounded-full border border-blue-500/20">
+        <div>
+          <h2 class="text-sm font-bold tracking-wider font-header text-blue-600 dark:text-blue-400">SMART FISHERMAN</h2>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Vessel Ecosystem</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <a href="dashboard.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+        </a>
+        <a href="weather.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cloud-sun-fill"></i><span>Weather & waves</span>
+        </a>
+        <a href="map.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-compass-fill"></i><span>Fishing Map</span>
+        </a>
+        <a href="prediction.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cpu-fill"></i><span>AI Hotspots</span>
+        </a>
+        <a href="marketplace.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-bag-fill"></i><span>Marketplace</span>
+        </a>
+        <a href="investment.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cash-coin"></i><span>Crowd Investments</span>
+        </a>
+        <a href="family.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-piggy-bank-fill"></i><span>Family Finance</span>
+        </a>
+        <a href="boat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-speedometer2"></i><span>Boat Monitoring</span>
+        </a>
+        <a href="news.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-newspaper"></i><span>Breaking News</span>
+        </a>
+        <a href="community.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-people-fill"></i><span>Community Forum</span>
+        </a>
+      </nav>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <button id="sos-btn" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-600/10 border border-red-500/20 transition-all duration-300">
+          <i class="bi bi-exclamation-triangle-fill animate-pulse"></i>EMERGENCY SOS
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="flex-1 ml-[280px] min-h-screen flex flex-col">
+      
+      <!-- Top Header -->
+      <header class="h-[72px] bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-8 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-xl font-bold font-header text-slate-800 dark:text-white">Maritime E-Commerce</h1>
+        <div class="flex items-center gap-4">
+          <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center transition">
+            <i id="theme-toggle-icon" class="bi bi-moon-stars-fill"></i>
+          </button>
+          
+          <!-- Open Cart button -->
+          <button onclick="toggleCartDrawer()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center relative transition">
+            <i class="bi bi-cart3 text-slate-600 dark:text-slate-300"></i>
+            <span id="page-cart-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-blue-600 border-2 border-white dark:border-slate-900 text-[10px] font-bold text-white rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+
+          <a href="profile.html" class="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </header>
+
+      <!-- Content Layout -->
+      <main class="flex-1 p-8 max-w-7xl w-full mx-auto flex gap-8">
+        
+        <!-- Products Grid Panel -->
+        <div class="flex-1 space-y-6">
+          <!-- Market Tabs -->
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="flex gap-4">
+              <button id="tab-provisions" onclick="setMarketTab('provisions')" class="text-sm font-bold pb-2 border-b-2 border-blue-600 text-blue-600 dark:text-blue-400">
+                Fisherman Provisions (Buy Equipment)
+              </button>
+              <button id="tab-catches" onclick="setMarketTab('catches')" class="text-sm font-semibold pb-2 text-slate-500 dark:text-slate-400 border-b-2 border-transparent hover:text-slate-800">
+                Catches Market (Sell Catches)
+              </button>
+            </div>
+            
+            <div class="text-xs text-slate-400">
+              Bal: <span class="font-bold text-slate-700 dark:text-slate-300">Rp 14,250,000</span>
+            </div>
+          </div>
+
+          <!-- Product Listing Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="product-grid">
+            <!-- Loaded dynamically from mock data -->
+          </div>
+        </div>
+
+        <!-- Cart Drawer (Side panel) -->
+        <div id="cart-drawer" class="w-[340px] glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hidden md:flex h-[calc(100vh-140px)] sticky top-[96px]">
+          <div class="flex flex-col flex-1 overflow-hidden">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="font-bold font-header text-slate-800 dark:text-white flex items-center gap-2"><i class="bi bi-cart3"></i> Provisions Cart</h3>
+              <button onclick="clearCart()" class="text-xs text-red-500 font-semibold hover:underline">Clear All</button>
+            </div>
+
+            <!-- Cart list -->
+            <div class="flex-1 overflow-y-auto space-y-4 pr-1" id="cart-items-container">
+              <!-- Dynamically written items -->
+            </div>
+          </div>
+
+          <!-- Pricing & Checkout -->
+          <div class="pt-6 border-t border-slate-100 dark:border-slate-850 space-y-4 mt-6">
+            <div class="flex justify-between items-center text-xs font-semibold">
+              <span class="text-slate-500">Subtotal:</span>
+              <span class="text-slate-800 dark:text-slate-100" id="cart-subtotal">Rp 0</span>
+            </div>
+            <div class="flex justify-between items-center text-xs font-semibold">
+              <span class="text-slate-500">Service Fee:</span>
+              <span class="text-slate-800 dark:text-slate-100">Rp 5,000</span>
+            </div>
+            <div class="flex justify-between items-center text-sm font-extrabold border-t border-slate-100 dark:border-slate-850 pt-3">
+              <span>Total Price:</span>
+              <span class="text-blue-500" id="cart-total">Rp 0</span>
+            </div>
+            <button onclick="checkoutCart()" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition duration-200 shadow-md shadow-blue-500/10 transform active:scale-95 text-xs">
+              Checkout & Pay
+            </button>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+        &copy; 2026 Smart Fisherman Inc. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Shared Data and Controllers -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Page Specific logic -->
+  <script>
+    let activeTab = 'provisions';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      renderCart();
+    });
+
+    function setMarketTab(tab) {
+      activeTab = tab;
+      const catchesBtn = document.getElementById("tab-catches");
+      const provisionsBtn = document.getElementById("tab-provisions");
+      
+      if (tab === 'catches') {
+        catchesBtn.className = "text-sm font-bold pb-2 border-b-2 border-blue-600 text-blue-600 dark:text-blue-400";
+        provisionsBtn.className = "text-sm font-semibold pb-2 text-slate-500 dark:text-slate-400 border-b-2 border-transparent hover:text-slate-800";
+      } else {
+        provisionsBtn.className = "text-sm font-bold pb-2 border-b-2 border-blue-600 text-blue-600 dark:text-blue-400";
+        catchesBtn.className = "text-sm font-semibold pb-2 text-slate-500 dark:text-slate-400 border-b-2 border-transparent hover:text-slate-800";
+      }
+
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const items = MockDatabase.marketplace[activeTab];
+
+      grid.innerHTML = items.map(item => `
+        <div class="glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between group">
+          <div class="relative overflow-hidden h-44 border-b border-slate-200 dark:border-slate-800">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-slate-950/70 text-[9px] font-bold text-white uppercase tracking-wider backdrop-blur-sm">
+              In Stock: ${item.stock} ${item.unit}
+            </span>
+          </div>
+          
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                <span>Rating: <i class="bi bi-star-fill text-yellow-400"></i> ${item.rating}</span>
+                <span>Unit: ${item.unit}</span>
+              </div>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 line-clamp-1">${item.name}</h4>
+              <p class="text-base font-extrabold text-blue-500 mt-2">Rp ${item.price.toLocaleString()}</p>
+            </div>
+
+            <button onclick="addProductToCart(${item.id}, '${item.name}', ${item.price}, '${item.image}')" 
+                    class="w-full py-2.5 bg-slate-100 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:hover:bg-blue-600 text-slate-700 dark:text-slate-300 font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-1.5 transform active:scale-95">
+              <i class="bi bi-cart-plus"></i> ${activeTab === 'provisions' ? 'Add to Cart' : 'Sell to Market'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addProductToCart(id, name, price, image) {
+      SM_App.addToCart(id, name, price, image, activeTab);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cart = SM_LocalStorage.get("cart", []);
+      const badge = document.getElementById("page-cart-badge");
+      const listContainer = document.getElementById("cart-items-container");
+      
+      const badgeCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      if (badgeCount > 0) {
+        badge.innerText = badgeCount;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      if (cart.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-12 text-slate-400 text-xs">
+            <i class="bi bi-cart text-3xl opacity-30 mb-2 block"></i>
+            Cart is empty
+          </div>
+        `;
+        document.getElementById("cart-subtotal").innerText = "Rp 0";
+        document.getElementById("cart-total").innerText = "Rp 0";
+        return;
+      }
+
+      listContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 rounded-xl relative">
+          <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover">
+          <div class="flex-1 space-y-0.5">
+            <h5 class="text-xs font-bold text-slate-800 dark:text-slate-100 line-clamp-1 pr-4">${item.name}</h5>
+            <p class="text-[10px] text-blue-500 font-extrabold">Rp ${item.price.toLocaleString()}</p>
+            <div class="flex items-center gap-2 pt-1 text-[10px] text-slate-400">
+              <button onclick="updateQty(${item.id}, '${item.category}', -1)" class="w-4 h-4 rounded bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-bold hover:bg-blue-500 hover:text-white">-</button>
+              <span>Qty: <b>${item.quantity}</b></span>
+              <button onclick="updateQty(${item.id}, '${item.category}', 1)" class="w-4 h-4 rounded bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-bold hover:bg-blue-500 hover:text-white">+</button>
+            </div>
+          </div>
+          <button onclick="removeCartItem(${item.id}, '${item.category}')" class="absolute top-2 right-2 text-slate-400 hover:text-red-500 transition text-xs"><i class="bi bi-trash"></i></button>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      document.getElementById("cart-subtotal").innerText = `Rp ${subtotal.toLocaleString()}`;
+      document.getElementById("cart-total").innerText = `Rp ${(subtotal + 5000).toLocaleString()}`;
+    }
+
+    function updateQty(id, category, delta) {
+      let cart = SM_LocalStorage.get("cart", []);
+      const item = cart.find(item => item.id === id && item.category === category);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          cart = cart.filter(item => !(item.id === id && item.category === category));
+        }
+      }
+      SM_LocalStorage.set("cart", cart);
+      renderCart();
+      SM_App.updateCartBadge();
+    }
+
+    function removeCartItem(id, category) {
+      let cart = SM_LocalStorage.get("cart", []);
+      cart = cart.filter(item => !(item.id === id && item.category === category));
+      SM_LocalStorage.set("cart", cart);
+      renderCart();
+      SM_App.updateCartBadge();
+    }
+
+    function clearCart() {
+      SM_LocalStorage.set("cart", []);
+      renderCart();
+      SM_App.updateCartBadge();
+    }
+
+    function checkoutCart() {
+      const cart = SM_LocalStorage.get("cart", []);
+      if (cart.length === 0) {
+        SM_App.showToast("Your cart is empty!", "error");
+        return;
+      }
+      
+      // Deduct balance or add to transactions
+      let finance = SM_LocalStorage.get("finance", MockDatabase.finance);
+      const totalCost = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 5000;
+      
+      if (activeTab === 'provisions') {
+        if (finance.balance < totalCost) {
+          SM_App.showToast("Insufficient balance!", "error");
+          return;
+        }
+        finance.balance -= totalCost;
+        finance.expensesThisMonth += totalCost;
+        // add transaction
+        finance.transactions.unshift({
+          id: Date.now(),
+          date: new Date().toISOString().split('T')[0],
+          type: "expense",
+          category: "Equipment",
+          amount: totalCost,
+          desc: `Purchased provisions: ${cart.map(c => `${c.name} (x${c.quantity})`).join(', ')}`
+        });
+      } else {
+        finance.balance += totalCost - 10000; // revenue minus minor fees
+        finance.incomeThisMonth += totalCost - 10000;
+        finance.transactions.unshift({
+          id: Date.now(),
+          date: new Date().toISOString().split('T')[0],
+          type: "income",
+          category: "Catch Sale",
+          amount: totalCost - 10000,
+          desc: `Sold catches: ${cart.map(c => `${c.name} (x${c.quantity})`).join(', ')}`
+        });
+      }
+
+      SM_LocalStorage.set("finance", finance);
+      clearCart();
+      SM_App.showToast("Checkout transaction completed successfully!");
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById("cart-drawer");
+      drawer.classList.toggle("hidden");
+    }
+  </script>
+</body>
+</html>

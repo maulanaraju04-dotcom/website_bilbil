@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Smart Fisherman</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Leaflet Maps CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245BFF',
+            secondary: '#4D84FF',
+            accent: '#35D6FF',
+            darkBlue: '#0B1E4F'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
+
+  <div class="min-h-screen flex">
+
+    <!-- 1. LEFT SIDEBAR -->
+    <aside class="w-[280px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between fixed h-screen z-20">
+      
+      <!-- Brand Header -->
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <img src="assets/images/logo.png" alt="Logo" class="w-10 h-10 rounded-full border border-blue-500/20">
+        <div>
+          <h2 class="text-sm font-bold tracking-wider font-header text-blue-600 dark:text-blue-400">SMART FISHERMAN</h2>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Vessel Ecosystem</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <a href="dashboard.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span>Overview</span>
+        </a>
+        <a href="weather.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cloud-sun-fill"></i>
+          <span>Weather & waves</span>
+        </a>
+        <a href="map.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-compass-fill"></i>
+          <span>Fishing Map</span>
+        </a>
+        <a href="prediction.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cpu-fill"></i>
+          <span>AI Hotspots</span>
+        </a>
+        <a href="marketplace.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-bag-fill"></i>
+          <span>Marketplace</span>
+        </a>
+        <a href="investment.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cash-coin"></i>
+          <span>Crowd Investments</span>
+        </a>
+        <a href="family.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-piggy-bank-fill"></i>
+          <span>Family Finance</span>
+        </a>
+        <a href="boat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-speedometer2"></i>
+          <span>Boat Monitoring</span>
+        </a>
+        <a href="news.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-newspaper"></i>
+          <span>Breaking News</span>
+        </a>
+        <a href="community.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-people-fill"></i>
+          <span>Community Forum</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Bottom SOS / Theme Panel -->
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <!-- Emergency SOS Button -->
+        <button id="sos-btn" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-600/10 border border-red-500/20 transition-all duration-300 transform active:scale-95">
+          <i class="bi bi-exclamation-triangle-fill animate-pulse"></i>
+          EMERGENCY SOS
+        </button>
+        <div class="text-[10px] text-center text-slate-400">
+          Vessel: <span class="font-bold text-slate-600 dark:text-slate-300">Samudra-X1</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN WORKSPACE AREA -->
+    <div class="flex-1 ml-[280px] min-h-screen flex flex-col">
+      
+      <!-- Top Navbar Header -->
+      <header class="h-[72px] bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-8 flex justify-between items-center sticky top-0 z-10">
+        <!-- Welcome profile message -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 text-xl font-bold">
+            B
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold font-header text-slate-800 dark:text-white">Hello, Bahlil</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[9px] font-bold text-emerald-500 uppercase tracking-wide">Captain</span>
+            </div>
+            <div class="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <i class="bi bi-geo-alt-fill text-red-500"></i>
+              <span>Aceh, Indonesia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Nav Utilities -->
+        <div class="flex items-center gap-4">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center transition">
+            <i id="theme-toggle-icon" class="bi bi-moon-stars-fill text-indigo-600"></i>
+          </button>
+          
+          <!-- Cart Badge button -->
+          <a href="marketplace.html" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center relative transition">
+            <i class="bi bi-cart3 text-slate-600 dark:text-slate-300"></i>
+            <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-blue-600 border-2 border-white dark:border-slate-900 text-[10px] font-bold text-white rounded-full flex items-center justify-center hidden">0</span>
+          </a>
+
+          <!-- Alert Notifications -->
+          <button class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center relative transition">
+            <i class="bi bi-bell text-slate-600 dark:text-slate-300"></i>
+            <span class="absolute top-3 right-3 w-2.5 h-2.5 bg-yellow-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+          </button>
+
+          <a href="profile.html" class="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Dash Content -->
+      <main class="flex-1 p-8 space-y-8 max-w-7xl w-full mx-auto">
+        
+        <!-- Row 1: Weather widget (Prototype 4 style adaptive layout) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Large Weather Card -->
+          <div class="lg:col-span-2 glass-card p-6 bg-gradient-to-r from-blue-600/90 to-blue-500/90 text-white border-none shadow-lg relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+            <div class="absolute right-[-20px] top-[-20px] w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
+            
+            <div class="flex justify-between items-start z-10">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-100">Weather Broadcast</h3>
+                <h4 class="text-sm text-blue-100">August 17, 2026 | 13:26</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold border border-white/10 flex items-center gap-1.5 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                Safe to Sail
+              </span>
+            </div>
+
+            <div class="flex items-center gap-6 my-4 z-10">
+              <span class="text-6xl font-extrabold font-header tracking-tight">24<span class="text-blue-300">°C</span></span>
+              <div class="h-12 w-[1px] bg-white/20"></div>
+              <div class="flex items-center gap-2.5">
+                <i class="bi bi-cloud-sun text-4xl text-yellow-300"></i>
+                <div>
+                  <p class="font-bold text-lg leading-tight">Clean/Sunny</p>
+                  <p class="text-xs text-blue-100">Sea state: Calm</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 z-10">
+              <div>
+                <p class="text-[10px] text-blue-100 uppercase font-bold tracking-wider">Humidity</p>
+                <p class="text-sm font-extrabold mt-0.5">85%</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-blue-100 uppercase font-bold tracking-wider">High Waves</p>
+                <p class="text-sm font-extrabold mt-0.5">2.0 m</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-blue-100 uppercase font-bold tracking-wider">Wind Velocity</p>
+                <p class="text-sm font-extrabold mt-0.5">1.85 km/h</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions & Status Card -->
+          <div class="glass-card p-6 flex flex-col justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">Vessel Diagnostics</h3>
+              <div class="space-y-3.5">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <i class="bi bi-fuel-pump text-blue-500"></i>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Fuel Level</span>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800 dark:text-white">78%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <i class="bi bi-water text-cyan-500"></i>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Bilge Pump</span>
+                  </div>
+                  <span class="text-sm font-bold text-emerald-500">Normal</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <i class="bi bi-activity text-red-500"></i>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Engine Temp</span>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800 dark:text-white">72°C</span>
+                </div>
+              </div>
+            </div>
+            
+            <a href="boat.html" class="w-full py-2.5 mt-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-center text-xs font-bold rounded-xl transition">
+              Full Diagnostics
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 2: Grid Navigation Menu (Inspired by prototype 4 central grids) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <a href="marketplace.html" class="glass-card p-5 bg-white dark:bg-slate-900 hover:border-blue-500/50 group flex flex-col justify-between h-[150px] border border-slate-200 dark:border-slate-800">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 group-hover:bg-blue-600 transition flex items-center justify-center text-2xl text-blue-600 group-hover:text-white">
+              <i class="bi bi-shop"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-white">Fisherman Market</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Buy gear, sell catches</p>
+            </div>
+          </a>
+
+          <a href="prediction.html" class="glass-card p-5 bg-white dark:bg-slate-900 hover:border-blue-500/50 group flex flex-col justify-between h-[150px] border border-slate-200 dark:border-slate-800">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 group-hover:bg-indigo-600 transition flex items-center justify-center text-2xl text-indigo-600 group-hover:text-white">
+              <i class="bi bi-radar"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-white">Productive Fishermen</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">AI hotspot tracking</p>
+            </div>
+          </a>
+
+          <a href="investment.html" class="glass-card p-5 bg-white dark:bg-slate-900 hover:border-blue-500/50 group flex flex-col justify-between h-[150px] border border-slate-200 dark:border-slate-800">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 group-hover:bg-emerald-600 transition flex items-center justify-center text-2xl text-emerald-600 group-hover:text-white">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-white">Fisherman Investment</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Crowdfund local vessels</p>
+            </div>
+          </a>
+
+          <a href="investment.html?tab=exports" class="glass-card p-5 bg-white dark:bg-slate-900 hover:border-blue-500/50 group flex flex-col justify-between h-[150px] border border-slate-200 dark:border-slate-800">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 group-hover:bg-cyan-600 transition flex items-center justify-center text-2xl text-cyan-600 group-hover:text-white">
+              <i class="bi bi-globe-americas"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-white">Fisherman Exports</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Trade catch internationally</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Row 3: Charts & Live Map -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Catch Stats (Chart.js) -->
+          <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex justify-between items-center mb-4">
+              <div>
+                <h3 class="text-sm font-bold font-header text-slate-800 dark:text-white">Catch Volume Statistics</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Total catch weight log for the last 6 months</p>
+              </div>
+              <a href="analytics.html" class="text-xs font-bold text-blue-500 hover:underline">Full Analytics</a>
+            </div>
+            <div class="h-[280px]">
+              <canvas id="catchChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Interactive Live Map Widget (Leaflet.js) -->
+          <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+              <div>
+                <h3 class="text-sm font-bold font-header text-slate-800 dark:text-white">Vessel & Hotspot Map</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Current location and nearby high-density fish zones</p>
+              </div>
+              <a href="map.html" class="text-xs font-bold text-blue-500 hover:underline">Open Map</a>
+            </div>
+            <!-- Leaflet Map Container -->
+            <div id="dashboardMap" class="flex-1 h-[280px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800"></div>
+          </div>
+        </div>
+
+        <!-- Row 4: Breaking News (Inspired by prototype 4 bottom news panel) -->
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="text-lg font-bold font-header text-slate-800 dark:text-white">Breaking News</h3>
+            <a href="news.html" class="text-xs font-bold text-blue-500 hover:underline">See All</a>
+          </div>
+
+          <!-- News Filter Tabs -->
+          <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+            <button class="px-4 py-1.5 rounded-full bg-blue-600 text-white font-bold text-xs">All</button>
+            <button class="px-4 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">Share</button>
+            <button class="px-4 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">Economy</button>
+            <button class="px-4 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">Weather</button>
+          </div>
+
+          <!-- News Feed -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="dashboard-news-feed">
+            <!-- Will be dynamically loaded or inlined for high-fidelity offline execution -->
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer footer.html -->
+      <footer class="py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+        &copy; 2026 Smart Fisherman Inc. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- News Modal Overlay -->
+  <div id="news-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm hidden p-4">
+    <div class="glass-card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <div class="flex justify-between items-start mb-4">
+        <h4 id="news-modal-category" class="px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[10px] font-bold text-blue-500 uppercase tracking-wide">Economy</h4>
+        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <img id="news-modal-image" src="" alt="News Image" class="w-full h-64 object-cover rounded-xl mb-4 border border-slate-200 dark:border-slate-800">
+      <h3 id="news-modal-title" class="text-xl font-bold font-header mb-2 text-slate-800 dark:text-white"></h3>
+      <p id="news-modal-time" class="text-xs text-slate-500 dark:text-slate-400 mb-4"></p>
+      <div id="news-modal-content" class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Chart.js Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Leaflet.js Maps Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Shared Data and Controllers -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/chart-configs.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Page Specific Logic -->
+  <script>
+    // Initialize Dashboard Map and Charts
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Load Catch Chart
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+      const chartCtx = document.getElementById('catchChart').getContext('2d');
+      window.catchChartInstance = SM_Charts.createCatchChart(chartCtx, currentTheme === 'dark');
+
+      // 2. Load Leaflet Dashboard Map
+      const map = L.map('dashboardMap').setView([5.60, 95.20], 9);
+      
+      // Base Map Tile Layers (Voyager Tile Design matches blue ocean gradient feel)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
+      }).addTo(map);
+
+      // Add Custom Vessel Marker
+      const vesselIcon = L.divIcon({
+        html: `<div class="relative w-8 h-8 rounded-full bg-blue-500/20 border-2 border-blue-500 flex items-center justify-center animate-pulse shadow-lg"><i class="bi bi-ship-wheel text-blue-600"></i></div>`,
+        className: 'custom-div-icon',
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+      });
+      L.marker([5.60, 95.20], {icon: vesselIcon}).addTo(map).bindPopup('<b>Samudra-X1 (Your Vessel)</b><br>Speed: 11.8 Knots<br>Heading: 245° WSW').openPopup();
+
+      // Add Hotspots from Database
+      MockDatabase.hotspots.forEach(hot => {
+        const hotspotMarker = L.divIcon({
+          html: `<div class="relative w-8 h-8 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center shadow-lg"><i class="bi bi-radar text-emerald-600"></i></div>`,
+          className: 'custom-div-icon',
+          iconSize: [32, 32],
+          iconAnchor: [16, 16]
+        });
+        L.marker([hot.lat, hot.lng], {icon: hotspotMarker}).addTo(map)
+          .bindPopup(`<b>${hot.name}</b><br>Fish: ${hot.type}<br>Catches probability: <span class="text-emerald-500 font-bold">${hot.probability}%</span>`);
+      });
+
+      // 3. Load News Feed
+      const newsFeed = document.getElementById("dashboard-news-feed");
+      const activeNews = MockDatabase.news.slice(0, 2); // Show top 2 in overview
+      newsFeed.innerHTML = activeNews.map(item => `
+        <div onclick="openNewsModal(${item.id})" class="glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col md:flex-row h-auto md:h-44 hover:-translate-y-1 hover:border-blue-500/30 transition cursor-pointer">
+          <img src="${item.image}" alt="${item.title}" class="w-full md:w-36 h-36 md:h-full object-cover">
+          <div class="p-4 flex flex-col justify-between flex-1">
+            <div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold mb-1.5 uppercase">
+                <span class="text-blue-500 font-extrabold">${item.category}</span>
+                <span>${item.source}</span>
+              </div>
+              <h4 class="font-bold text-sm leading-tight text-slate-800 dark:text-white hover:text-blue-500 dark:hover:text-blue-400 transition">${item.title}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1.5">${item.description}</p>
+            </div>
+            <p class="text-[10px] text-slate-400 font-semibold mt-2">${item.time}</p>
+          </div>
+        </div>
+      `).join('');
+    });
+
+    // News Details Popup handlers
+    function openNewsModal(id) {
+      const item = MockDatabase.news.find(n => n.id === id);
+      if (!item) return;
+      document.getElementById("news-modal-category").innerText = item.category;
+      document.getElementById("news-modal-image").src = item.image;
+      document.getElementById("news-modal-title").innerText = item.title;
+      document.getElementById("news-modal-time").innerText = `${item.source} • ${item.time}`;
+      document.getElementById("news-modal-content").innerHTML = `
+        <p class="font-bold text-slate-800 dark:text-white italic mb-2">"${item.subtitle}"</p>
+        <p>${item.description}</p>
+        <p>Nelayan setempat diimbau untuk selalu memeriksa peta prediksi AI hotspot dan data gelombang tinggi di Smart Fisherman sebelum melepas jangkar demi keselamatan pelayaran.</p>
+      `;
+      document.getElementById("news-modal").classList.remove("hidden");
+    }
+
+    function closeNewsModal() {
+      document.getElementById("news-modal").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

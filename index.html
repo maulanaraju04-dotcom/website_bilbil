@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Fisherman - Control Every Catch With Ease</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245BFF',
+            secondary: '#4D84FF',
+            accent: '#35D6FF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-hidden relative bg-slate-950 text-white">
+
+  <!-- Wave & Particle Background -->
+  <div class="wave-bg">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-blue-600 rounded-full blur-3xl opacity-20 animate-pulse-slow"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600 rounded-full blur-3xl opacity-10 animate-pulse-slow"></div>
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="w-full px-6 py-4 flex justify-between items-center z-10">
+    <div class="flex items-center gap-3">
+      <img src="assets/images/logo.png" alt="Logo" class="w-12 h-12 rounded-full border border-blue-500/20 shadow-lg">
+      <span class="text-xl font-bold tracking-wider font-header text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-400">SMART FISHERMAN</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="px-4 py-2 text-sm font-semibold text-blue-400 hover:text-white transition duration-200">Sign In</a>
+      <a href="register.html" class="px-5 py-2 text-sm font-semibold bg-blue-600 hover:bg-blue-500 rounded-xl transition duration-200 shadow-md shadow-blue-600/20 border border-blue-400/20">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Main Hero Body -->
+  <main class="w-full flex-1 max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 items-center gap-12 z-10 py-8">
+    <!-- Left Column: Content -->
+    <div class="space-y-6 text-left" data-aos="fade-right">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-400">
+        <i class="bi bi-shield-fill-check"></i> All-in-One Digital Fishery Ecosystem
+      </div>
+      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight font-header">
+        Control Every <br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400">Catch with Ease</span>
+      </h1>
+      <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-lg">
+        Smart Fisherman brings modern technology into fisheries, helping fishermen manage their catch and sea activities with greater efficiency and precision. Track coordinates, check BMKG weather forecasts, trade catches, and secure your family's financial future.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="login.html" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-bold rounded-2xl transition duration-300 shadow-lg shadow-blue-500/30 flex items-center gap-2 transform hover:-translate-y-0.5">
+          Get Started <i class="bi bi-arrow-right"></i>
+        </a>
+        <a href="#features" class="px-8 py-4 bg-slate-900/60 hover:bg-slate-800/60 border border-slate-800 rounded-2xl text-slate-300 font-semibold transition duration-300 flex items-center gap-2">
+          Explore Features
+        </a>
+      </div>
+      
+      <!-- Metrics row -->
+      <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-800">
+        <div>
+          <h4 class="text-2xl font-bold font-header text-blue-400">12k+</h4>
+          <p class="text-xs text-slate-400">Active Fishermen</p>
+        </div>
+        <div>
+          <h4 class="text-2xl font-bold font-header text-emerald-400">92%</h4>
+          <p class="text-xs text-slate-400">AI Catch Accuracy</p>
+        </div>
+        <div>
+          <h4 class="text-2xl font-bold font-header text-cyan-400">Rp 120M+</h4>
+          <p class="text-xs text-slate-400">Investments Funded</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Visual -->
+    <div class="relative flex justify-center items-center h-full" data-aos="zoom-in">
+      <!-- Glow behind image -->
+      <div class="absolute w-80 h-80 bg-blue-500/20 rounded-full blur-3xl z-0 animate-pulse-slow"></div>
+      
+      <!-- Image frame wrapper (mocking a device look or just beautiful illustration layout) -->
+      <div class="relative z-10 max-w-sm md:max-w-md w-full bg-slate-900/40 p-4 rounded-[2.5rem] border border-slate-800 shadow-2xl backdrop-blur-sm animate-float">
+        <img src="assets/images/fisherman_onboarding.png" alt="Smiling Fisherman" class="rounded-[2rem] w-full h-[400px] object-cover shadow-inner">
+        <!-- Floating badge widget -->
+        <div class="absolute -bottom-4 -left-6 bg-slate-900/90 border border-slate-700/80 p-4 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Productivity</p>
+            <p class="text-xs font-semibold text-white">Catch Volume +38%</p>
+          </div>
+        </div>
+        
+        <div class="absolute -top-4 -right-6 bg-slate-900/90 border border-slate-700/80 p-4 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur">
+          <div class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 animate-pulse">
+            <i class="bi bi-cloud-sun-fill"></i>
+          </div>
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Weather Warning</p>
+            <p class="text-xs font-semibold text-white">Safe to Sail (24°C)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full text-center py-4 z-10 border-t border-slate-900/80 bg-slate-950/50">
+    <p class="text-xs text-slate-500">&copy; 2026 Smart Fisherman Inc. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

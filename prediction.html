@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Hotspot Predictor - Smart Fisherman</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245BFF',
+            secondary: '#4D84FF',
+            accent: '#35D6FF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
+
+  <div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-[280px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between fixed h-screen z-20">
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <img src="assets/images/logo.png" alt="Logo" class="w-10 h-10 rounded-full border border-blue-500/20">
+        <div>
+          <h2 class="text-sm font-bold tracking-wider font-header text-blue-600 dark:text-blue-400">SMART FISHERMAN</h2>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Vessel Ecosystem</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <a href="dashboard.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+        </a>
+        <a href="weather.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cloud-sun-fill"></i><span>Weather & waves</span>
+        </a>
+        <a href="map.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-compass-fill"></i><span>Fishing Map</span>
+        </a>
+        <a href="prediction.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cpu-fill"></i><span>AI Hotspots</span>
+        </a>
+        <a href="marketplace.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-bag-fill"></i><span>Marketplace</span>
+        </a>
+        <a href="investment.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cash-coin"></i><span>Crowd Investments</span>
+        </a>
+        <a href="family.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-piggy-bank-fill"></i><span>Family Finance</span>
+        </a>
+        <a href="boat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-speedometer2"></i><span>Boat Monitoring</span>
+        </a>
+        <a href="news.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-newspaper"></i><span>Breaking News</span>
+        </a>
+        <a href="community.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-people-fill"></i><span>Community Forum</span>
+        </a>
+      </nav>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <button id="sos-btn" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-600/10 border border-red-500/20 transition-all duration-300">
+          <i class="bi bi-exclamation-triangle-fill animate-pulse"></i>EMERGENCY SOS
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="flex-1 ml-[280px] min-h-screen flex flex-col">
+      
+      <!-- Top Header -->
+      <header class="h-[72px] bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-8 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-xl font-bold font-header text-slate-800 dark:text-white">AI Fish Hotspot Predictor</h1>
+        <div class="flex items-center gap-4">
+          <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center transition">
+            <i id="theme-toggle-icon" class="bi bi-moon-stars-fill"></i>
+          </button>
+          <a href="profile.html" class="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="flex-1 p-8 space-y-8 max-w-5xl w-full mx-auto">
+        
+        <!-- Welcome banner -->
+        <div class="glass-card p-6 bg-gradient-to-r from-blue-700 to-indigo-700 text-white border-none shadow-xl">
+          <h3 class="text-lg font-bold font-header flex items-center gap-2"><i class="bi bi-cpu"></i> SmartAI Migration Analyzer</h3>
+          <p class="text-xs text-blue-100 mt-1 max-w-2xl leading-relaxed">
+            Smart Fisherman AI analyzes sea surface temperatures, bathymetric depths, ocean currents, and lunar tide profiles to locate the highest probabilities of yellowfin tuna, red snapper, and other species.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Prediction Parameters Panel -->
+          <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[380px]">
+            <div class="space-y-4">
+              <h4 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Parameters</h4>
+              
+              <!-- Species select -->
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Target Species</label>
+                <select id="species-select" class="w-full py-2 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-blue-500">
+                  <option value="Tuna">Yellowfin Tuna (Tuna Sirip Kuning)</option>
+                  <option value="Snapper">Red Snapper (Kakap Merah)</option>
+                  <option value="Shrimp">Tiger Shrimp (Udang Windu)</option>
+                  <option value="Squid">Squid (Cumi-Cumi)</option>
+                </select>
+              </div>
+
+              <!-- Depth slider -->
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-slate-500 dark:text-slate-400 block flex justify-between">
+                  <span>Depth Profile</span>
+                  <span id="depth-val" class="font-bold text-blue-500">80m</span>
+                </label>
+                <input type="range" min="10" max="250" value="80" id="depth-range" oninput="document.getElementById('depth-val').innerText = this.value + 'm'"
+                       class="w-full accent-blue-600">
+              </div>
+
+              <!-- Surface temp slider -->
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-slate-500 dark:text-slate-400 block flex justify-between">
+                  <span>Surface Temperature</span>
+                  <span id="temp-val" class="font-bold text-blue-500">28 °C</span>
+                </label>
+                <input type="range" min="20" max="34" value="28" id="temp-range" oninput="document.getElementById('temp-val').innerText = this.value + ' °C'"
+                       class="w-full accent-blue-600">
+              </div>
+
+              <!-- Lunar Phase selection -->
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Lunar Phase</label>
+                <div class="grid grid-cols-4 gap-2">
+                  <button class="py-2 border border-blue-500/30 rounded-lg text-center bg-blue-500/10 text-xs font-bold text-blue-500 flex flex-col items-center">
+                    <i class="bi bi-moon-fill mb-0.5"></i>New
+                  </button>
+                  <button class="py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-center text-xs font-semibold hover:border-blue-500 flex flex-col items-center">
+                    <i class="bi bi-moon-half mb-0.5"></i>Half
+                  </button>
+                  <button class="py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-center text-xs font-semibold hover:border-blue-500 flex flex-col items-center">
+                    <i class="bi bi-brightness-low-fill mb-0.5"></i>Full
+                  </button>
+                  <button class="py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-center text-xs font-semibold hover:border-blue-500 flex flex-col items-center">
+                    <i class="bi bi-moon-stars-fill mb-0.5"></i>Waning
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="runAIPredictor()" class="w-full py-3 mt-6 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition duration-200 flex items-center justify-center gap-2 transform active:scale-95 shadow-lg shadow-blue-500/10">
+              <i class="bi bi-lightning-charge-fill"></i> Run AI Analyzer
+            </button>
+          </div>
+
+          <!-- AI Predictions Result -->
+          <div class="md:col-span-2 glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[380px] relative overflow-hidden">
+            
+            <!-- Loading overlay -->
+            <div id="ai-loading" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm z-10 flex flex-col items-center justify-center gap-4 text-white hidden">
+              <div class="w-12 h-12 rounded-full border-4 border-t-blue-500 border-r-transparent border-l-transparent border-b-transparent animate-spin"></div>
+              <p class="text-xs font-bold tracking-widest uppercase text-blue-400">Processing Satellite Oceanography Data...</p>
+            </div>
+
+            <div class="space-y-6">
+              <div class="flex justify-between items-center">
+                <h4 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">AI Recommendation Output</h4>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-500" id="ai-status">Ready</span>
+              </div>
+
+              <!-- Empty state before run -->
+              <div id="ai-empty" class="text-center py-12 flex flex-col items-center gap-3">
+                <i class="bi bi-radar text-5xl text-blue-500 animate-pulse-slow"></i>
+                <h4 class="font-bold text-slate-800 dark:text-white mt-2">No active prediction profile loaded</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm">Select fish variables on the left panel and click 'Run AI Analyzer' to fetch coordinates.</p>
+              </div>
+
+              <!-- Output Panel -->
+              <div id="ai-output" class="hidden space-y-6">
+                <!-- Percentage Ring and Species summary -->
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                  <!-- Ring -->
+                  <div class="relative w-28 h-28 flex items-center justify-center">
+                    <svg class="w-full h-full transform -rotate-90">
+                      <circle cx="56" cy="56" r="48" stroke="currentColor" stroke-width="8" class="text-slate-100 dark:text-slate-850" fill="transparent" />
+                      <circle cx="56" cy="56" r="48" stroke="#2ECC71" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="24.1" fill="transparent" id="circle-progress" />
+                    </svg>
+                    <span class="absolute text-2xl font-extrabold font-header text-slate-800 dark:text-white" id="percentage-val">92%</span>
+                  </div>
+                  <!-- Stats text -->
+                  <div class="space-y-1.5 text-center sm:text-left">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-white" id="out-title">Tuna Catch Density Level: VERY HIGH</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Chlorophyll levels are positive and tide speeds are stable.</p>
+                    <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1.5">
+                      <span class="px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 text-[10px] font-bold text-blue-500">Water: 28 °C</span>
+                      <span class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-500">Depth: 80m</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Suggested coordinate detail box -->
+                <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 rounded-xl grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold">
+                  <div>
+                    <span class="text-slate-400 block text-[9px] uppercase tracking-wide">Best Coordinate</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-100 text-sm mt-0.5 block" id="out-coord">5.58 LU, 95.12 BT</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block text-[9px] uppercase tracking-wide">Distance to sail</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-100 text-sm mt-0.5 block">12.4 Nautical Miles</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block text-[9px] uppercase tracking-wide">Est. Fuel Need</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-100 text-sm mt-0.5 block">35 Liters</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block text-[9px] uppercase tracking-wide">Confidence rate</span>
+                    <span class="font-bold text-emerald-500 text-sm mt-0.5 block">92.4%</span>
+                  </div>
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="flex justify-end gap-3">
+                  <a href="map.html" class="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition duration-200 shadow-md">
+                    Plot on Marine Map
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+
+      <footer class="py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+        &copy; 2026 Smart Fisherman Inc. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Shared Data and Controllers -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- AI analysis scripts -->
+  <script>
+    function runAIPredictor() {
+      const loader = document.getElementById("ai-loading");
+      const emptyState = document.getElementById("ai-empty");
+      const outputState = document.getElementById("ai-output");
+      const statusBadge = document.getElementById("ai-status");
+      
+      const species = document.getElementById("species-select").value;
+      const depth = document.getElementById("depth-range").value;
+      const temp = document.getElementById("temp-range").value;
+
+      // Show loader
+      loader.classList.remove("hidden");
+
+      setTimeout(() => {
+        // Hide loader
+        loader.classList.add("hidden");
+        emptyState.classList.add("hidden");
+        outputState.classList.remove("hidden");
+
+        // Set status
+        statusBadge.innerText = "Analyzed";
+        statusBadge.className = "px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[10px] font-bold text-blue-500";
+
+        // Generate data based on species
+        let rate = 0;
+        let coordText = "";
+        let speciesName = "";
+
+        if (species === "Tuna") {
+          rate = 92;
+          coordText = "5.5802 LU, 95.1215 BT";
+          speciesName = "Yellowfin Tuna";
+        } else if (species === "Snapper") {
+          rate = 88;
+          coordText = "5.9248 LU, 95.3012 BT";
+          speciesName = "Red Snapper";
+        } else if (species === "Shrimp") {
+          rate = 78;
+          coordText = "5.6515 LU, 95.4524 BT";
+          speciesName = "Tiger Shrimp";
+        } else {
+          rate = 84;
+          coordText = "4.1084 LU, 95.9520 BT";
+          speciesName = "Ocean Squid";
+        }
+
+        // Set Text values
+        document.getElementById("out-title").innerText = `${speciesName} Density Level: ${rate > 85 ? 'VERY HIGH' : 'MODERATE'}`;
+        document.getElementById("out-coord").innerText = coordText;
+        document.getElementById("percentage-val").innerText = `${rate}%`;
+
+        // Radial progress stroke-dashoffset formula: 2 * PI * r = 2 * 3.14 * 48 = 301.6
+        // progress = rate / 100
+        // dashoffset = 301.6 * (1 - progress)
+        const offset = 301.6 * (1 - (rate / 100));
+        document.getElementById("circle-progress").style.strokeDashoffset = offset;
+
+        // Show Toast
+        SM_App.showToast(`AI predictions loaded successfully for ${speciesName}!`);
+        
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

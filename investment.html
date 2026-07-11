@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment & Exports - Smart Fisherman</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245BFF',
+            secondary: '#4D84FF',
+            accent: '#35D6FF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
+
+  <div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-[280px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between fixed h-screen z-20">
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <img src="assets/images/logo.png" alt="Logo" class="w-10 h-10 rounded-full border border-blue-500/20">
+        <div>
+          <h2 class="text-sm font-bold tracking-wider font-header text-blue-600 dark:text-blue-400">SMART FISHERMAN</h2>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Vessel Ecosystem</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <a href="dashboard.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+        </a>
+        <a href="weather.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cloud-sun-fill"></i><span>Weather & waves</span>
+        </a>
+        <a href="map.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-compass-fill"></i><span>Fishing Map</span>
+        </a>
+        <a href="prediction.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cpu-fill"></i><span>AI Hotspots</span>
+        </a>
+        <a href="marketplace.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-bag-fill"></i><span>Marketplace</span>
+        </a>
+        <a href="investment.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-cash-coin"></i><span>Crowd Investments</span>
+        </a>
+        <a href="family.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-piggy-bank-fill"></i><span>Family Finance</span>
+        </a>
+        <a href="boat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-speedometer2"></i><span>Boat Monitoring</span>
+        </a>
+        <a href="news.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-newspaper"></i><span>Breaking News</span>
+        </a>
+        <a href="community.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-white transition">
+          <i class="bi bi-people-fill"></i><span>Community Forum</span>
+        </a>
+      </nav>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <button id="sos-btn" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-600/10 border border-red-500/20 transition-all duration-300">
+          <i class="bi bi-exclamation-triangle-fill animate-pulse"></i>EMERGENCY SOS
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="flex-1 ml-[280px] min-h-screen flex flex-col">
+      
+      <!-- Top Header -->
+      <header class="h-[72px] bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-8 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-xl font-bold font-header text-slate-800 dark:text-white">Maritime Crowdfunding & Exports</h1>
+        <div class="flex items-center gap-4">
+          <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 flex items-center justify-center transition">
+            <i id="theme-toggle-icon" class="bi bi-moon-stars-fill"></i>
+          </button>
+          
+          <a href="profile.html" class="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="flex-1 p-8 space-y-8 max-w-6xl w-full mx-auto">
+        
+        <!-- Stats cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl">
+              <i class="bi bi-wallet2"></i>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Total Active Invested</p>
+              <p class="text-lg font-extrabold text-slate-800 dark:text-white mt-0.5">Rp 45,000,000</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl">
+              <i class="bi bi-cash-stack"></i>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Yield Earned</p>
+              <p class="text-lg font-extrabold text-slate-800 dark:text-white mt-0.5">Rp 5,850,000</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-2xl">
+              <i class="bi bi-award"></i>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Active Programs</p>
+              <p class="text-lg font-extrabold text-slate-800 dark:text-white mt-0.5">3 Projects</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Left side: List of active Crowdfunding Projects -->
+          <div class="lg:col-span-2 space-y-6">
+            <h3 class="text-base font-bold font-header text-slate-800 dark:text-white">Active Investment Programs</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- Right side: Portfolio ROI Growth Chart & Calculator -->
+          <div class="space-y-8">
+            <!-- ROI Growth Line Chart -->
+            <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">Portfolio Growth</h3>
+              <div class="h-[180px]">
+                <canvas id="portfolioChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Investment Calculator -->
+            <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">ROI Yield Calculator</h3>
+              
+              <div class="space-y-1.5">
+                <label class="text-[11px] text-slate-400 font-bold uppercase">Investment Amount (IDR)</label>
+                <input type="number" id="calc-amount" value="10000000" class="w-full py-2 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-blue-500">
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-[11px] text-slate-400 font-bold uppercase">Estimated Yield rate</label>
+                <select id="calc-rate" class="w-full py-2 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-blue-500">
+                  <option value="0.12">KM Bintang Samudra (12% p.a.)</option>
+                  <option value="0.18">Aceh Tuna Export to Japan (18% p.a.)</option>
+                  <option value="0.14">Eco-Lobsterculture (14% p.a.)</option>
+                </select>
+              </div>
+
+              <button onclick="calculateInvestment()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition duration-200">
+                Calculate Est. Yield
+              </button>
+
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-850 flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <span>Monthly Return:</span>
+                <span class="text-emerald-500 font-bold" id="calc-res-month">Rp 100,000</span>
+              </div>
+              <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <span>Annual Return:</span>
+                <span class="text-emerald-500 font-bold" id="calc-res-year">Rp 1,200,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: My Portfolio Table -->
+        <div class="glass-card p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-bold font-header text-slate-800 dark:text-white mb-4">My Investment Portfolio Ledger</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 font-bold">
+                  <th class="py-3 px-4">Program Name</th>
+                  <th class="py-3 px-4">Capital Invested</th>
+                  <th class="py-3 px-4">Accrued Yield</th>
+                  <th class="py-3 px-4">Vessel Status</th>
+                </tr>
+              </thead>
+              <tbody id="portfolio-table-body">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
+        &copy; 2026 Smart Fisherman Inc. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Shared Data -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/chart-configs.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Page Specific logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Draw Portfolio Chart
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+      const pCtx = document.getElementById("portfolioChart").getContext('2d');
+      window.investmentChartInstance = SM_Charts.createInvestmentGrowthChart(pCtx, currentTheme === 'dark');
+
+      // 2. Render Projects Cards
+      const container = document.getElementById("projects-container");
+      const db = SM_LocalStorage.get("investments", MockDatabase.investments);
+      container.innerHTML = db.projects.map(proj => {
+        const percent = Math.round((proj.raised / proj.target) * 100);
+        return `
+          <div class="glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between group">
+            <div class="h-36 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+              <img src="${proj.image}" alt="${proj.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            
+            <div class="p-5 space-y-4">
+              <div>
+                <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase mb-1">
+                  <span>${proj.type}</span>
+                  <span class="text-blue-500">${proj.risk} Risk</span>
+                </div>
+                <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">${proj.name}</h4>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-semibold text-slate-400">
+                  <span>Raised: Rp ${(proj.raised / 1000000)}M / Rp ${(proj.target / 1000000)}M</span>
+                  <span class="text-blue-500 font-bold">${percent}%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-blue-600 rounded-full" style="width: ${percent}%"></div>
+                </div>
+              </div>
+
+              <!-- Yield info row -->
+              <div class="grid grid-cols-2 gap-4 text-xs border-t border-slate-100 dark:border-slate-800 pt-3 font-semibold text-slate-500 dark:text-slate-400">
+                <div>Est. Yield: <span class="font-extrabold text-emerald-500">${proj.yield}</span></div>
+                <div>Tenure: <span class="font-extrabold text-slate-800 dark:text-slate-100">${proj.duration}</span></div>
+              </div>
+
+              <button onclick="fundVessel('${proj.name}', ${proj.yield})" class="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition duration-200 transform active:scale-95">
+                Fund Vessel
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Render Portfolio Table
+      const tableBody = document.getElementById("portfolio-table-body");
+      tableBody.innerHTML = db.myPortfolio.map(item => `
+        <tr class="border-b border-slate-100 dark:border-slate-850 hover:bg-slate-100/40 dark:hover:bg-slate-800/10 transition">
+          <td class="py-3 px-4 font-bold text-slate-800 dark:text-slate-100">${item.name}</td>
+          <td class="py-3 px-4 text-slate-600 dark:text-slate-400">Rp ${item.amount.toLocaleString()}</td>
+          <td class="py-3 px-4 text-emerald-500 font-extrabold">+Rp ${item.yieldEarned.toLocaleString()}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${item.status === 'Active' ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20' : 'bg-slate-500/10 text-slate-500 border border-slate-500/20'}">
+              ${item.status}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    });
+
+    function calculateInvestment() {
+      const amount = parseFloat(document.getElementById("calc-amount").value) || 0;
+      const rate = parseFloat(document.getElementById("calc-rate").value);
+      
+      const yearReturn = amount * rate;
+      const monthReturn = yearReturn / 12;
+
+      document.getElementById("calc-res-month").innerText = `Rp ${Math.round(monthReturn).toLocaleString()}`;
+      document.getElementById("calc-res-year").innerText = `Rp ${Math.round(yearReturn).toLocaleString()}`;
+    }
+
+    function fundVessel(name, rateStr) {
+      // Prompt for payment
+      const amountStr = prompt(`Enter capital amount to invest in ${name}:`, "5000000");
+      if (!amountStr) return;
+
+      const amount = parseFloat(amountStr);
+      if (isNaN(amount) || amount <= 0) {
+        alert("Invalid investment amount.");
+        return;
+      }
+
+      // Check balance
+      let finance = SM_LocalStorage.get("finance", MockDatabase.finance);
+      if (finance.balance < amount) {
+        SM_App.showToast("Insufficient balance!", "error");
+        return;
+      }
+
+      // Deduct balance and record transaction
+      finance.balance -= amount;
+      finance.expensesThisMonth += amount;
+      finance.transactions.unshift({
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        type: "expense",
+        category: "Crowdfunding",
+        amount: amount,
+        desc: `Invested in Crowdfunding Program: ${name}`
+      });
+      SM_LocalStorage.set("finance", finance);
+
+      // Add to portfolio
+      let db = SM_LocalStorage.get("investments", MockDatabase.investments);
+      db.summary.totalInvested += amount;
+      db.myPortfolio.unshift({
+        name: name,
+        amount: amount,
+        yieldEarned: 0,
+        status: "Active"
+      });
+      SM_LocalStorage.set("investments", db);
+
+      SM_App.showToast(`Successfully invested Rp ${amount.toLocaleString()} in ${name}!`);
+      setTimeout(() => window.location.reload(), 1500);
+    }
+  </script>
+</body>
+</html>
